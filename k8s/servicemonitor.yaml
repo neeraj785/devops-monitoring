@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: my-k8s-app-metrics
+  labels:
+    app: my-k8s-app
+spec:
+  selector:
+    matchLabels:
+      app: my-k8s-app
+  endpoints:
+  - port: http
+    path: /metrics
+    interval: 30s
